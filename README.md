@@ -1,6 +1,6 @@
 # ASCII Heart
 
-[![Glowing red heart made of hash characters on a black background](docs/ascii-heart-banner.png)](https://davideak22.github.io/Ascii-heart/)
+[![ASCII Heart, an interactive digital love letter, beside a glowing red ASCII heart](docs/ascii-heart-banner.svg)](https://davideak22.github.io/Ascii-heart/)
 
 A small digital love letter that opens as a Matrix-inspired terminal in Hungarian. Step through its messages to reveal a glowing red heart made entirely of `#` characters.
 
