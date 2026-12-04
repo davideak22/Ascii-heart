@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import TerminalIntro from './intro/terminal'
 import { water } from './water/config.mjs'
 import { connectPointers } from './water/pointers.mjs'
 import { createAsciiRenderer } from './water/render.mjs'
@@ -36,10 +37,16 @@ const glyphs = Array.from(heart, (glyph, index) =>
 const timestep = 1000 / 60
 
 export default function Home() {
+  const [unlocked, setUnlocked] = useState(false)
+  return unlocked ? <AsciiHeart /> : <TerminalIntro onUnlock={() => setUnlocked(true)} />
+}
+
+function AsciiHeart() {
   const heartRef = useRef(null)
 
   useEffect(() => {
     const element = heartRef.current
+    element.focus({ preventScroll: true })
     const surface = createSurface(width, rows.length, occupied)
     const paint = createAsciiRenderer(element, surface)
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -104,8 +111,8 @@ export default function Home() {
   }, [])
 
   return (
-    <main>
-      <pre className="heart" role="img" aria-label="Red heart made of hash characters" ref={heartRef}>
+    <main className="heart-page">
+      <pre className="heart" role="img" aria-label="Kettőskeresztekből kirakott vörös szív" ref={heartRef} tabIndex={-1}>
         {glyphs}
       </pre>
     </main>

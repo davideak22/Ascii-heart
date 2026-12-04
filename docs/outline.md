@@ -2,7 +2,9 @@
 
 ## Experience
 
-Open the homepage to a single red heart made from literal `#` characters, centered on a black screen. Low-contrast scanlines and a restrained red glow evoke a CRT terminal. The composition scales to fit phones and desktops. Move the mouse, tap, or drag across the heart to disturb a simulated water surface. The waves overlap, lose energy at the edges, and fade to the original artwork. The effect respects reduced-motion preferences.
+Open the homepage to a Hungarian terminal dialogue. Reveal its eight lines one at a time, wait two seconds after each, then choose the final entry button. Each fresh visit starts the dialogue over.
+
+After the terminal fades, the page reveals a single red heart made from literal `#` characters, centered on a black screen. Low-contrast scanlines and a restrained red glow evoke a CRT terminal. The composition scales to fit phones and desktops. Move the mouse, tap, or drag across the heart to disturb a simulated water surface. The waves overlap, lose energy at the edges, and fade to the original artwork. The effect respects reduced-motion preferences.
 
 ## Implementation
 

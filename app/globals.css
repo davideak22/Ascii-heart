@@ -7,7 +7,7 @@ body {
   margin: 0;
 }
 
-main {
+.heart-page {
   display: grid;
   place-items: center;
   min-block-size: 100vh;
@@ -39,4 +39,175 @@ main {
     -webkit-user-select: none;
     user-select: none;
   }
+}
+
+.intro {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  box-sizing: border-box;
+  block-size: 100vh;
+  block-size: 100dvh;
+  padding: clamp(0.65rem, 3vmin, 2rem);
+  background: #080c0a;
+  color: #83efa4;
+  font: 0.9375rem / 1.65 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.terminal {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  inline-size: min(100%, 38rem);
+  block-size: min(100%, 32rem);
+  background: #0a110d;
+  border: 1px solid #284735;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 2.5rem #61df9210, 0 1.5rem 4rem #0008;
+}
+
+.terminal-header,
+.terminal-log,
+.terminal-footer {
+  padding-inline: clamp(0.85rem, 4vw, 1.75rem);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid #294432;
+  background: #0d1610;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.terminal-header h1 {
+  margin: 0;
+  font: inherit;
+  font-weight: 650;
+}
+
+.terminal-icon {
+  padding-inline: 0.3em;
+  border: 1px solid #3c674c;
+  border-radius: 0.2rem;
+  line-height: 1.3;
+}
+
+.terminal-log {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: 1.15rem;
+  text-shadow: 0 0 0.7rem #83efa42b;
+}
+
+.terminal-line {
+  margin: 0 0 0.45rem;
+  overflow-wrap: anywhere;
+}
+
+.terminal-line[data-line="1"] { color: #ff8e8e; }
+.terminal-line[data-line="7"] { color: #edf2ee; }
+.terminal-line[data-line="8"] { color: #f4a8c0; }
+
+.terminal-cursor {
+  display: inline-block;
+  inline-size: 0.55em;
+  block-size: 1em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.13em;
+  background: #83efa4;
+  opacity: 0.75;
+}
+
+.terminal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid #294432;
+}
+
+.terminal-button {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.4rem 0.85rem;
+  color: inherit;
+  background: #122219;
+  border: 1px solid #416f52;
+  border-radius: 0.35rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.terminal-button:disabled {
+  color: #9eb4a5;
+  background: #101914;
+  border-color: #324839;
+  cursor: default;
+}
+
+.terminal-button:not(:disabled):hover {
+  background: #173324;
+  border-color: #83efa4;
+  box-shadow: 0 0 1rem #83efa425;
+}
+
+.terminal-button:focus-visible,
+.terminal-log:focus-visible {
+  outline: 2px solid #83efa4;
+  outline-offset: -2px;
+}
+
+.terminal-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-letter {
+    animation: terminal-appear 90ms var(--delay, 0ms) both;
+  }
+
+  .terminal-cursor {
+    animation: terminal-blink 0.9s step-end var(--delay, 0ms) 4 backwards;
+  }
+
+  .terminal-button {
+    transition: background-color 160ms, border-color 160ms, box-shadow 160ms, color 160ms;
+  }
+
+  .terminal-button[data-final] {
+    animation: terminal-appear 220ms ease-out both;
+  }
+
+  .intro[data-exiting] {
+    animation: terminal-exit var(--exit-duration) ease-in both;
+  }
+
+  .intro[data-exiting] .terminal {
+    animation: terminal-exit var(--exit-duration) ease-out both;
+  }
+
+  .heart-page {
+    animation: terminal-appear 560ms ease-out both;
+  }
+}
+
+@keyframes terminal-appear {
+  from { opacity: 0; }
+}
+
+@keyframes terminal-blink {
+  0% { opacity: 0; }
+  1%, 62% { opacity: 0.75; }
+  63%, 100% { opacity: 0; }
+}
+
+@keyframes terminal-exit {
+  to { opacity: 0; }
 }
