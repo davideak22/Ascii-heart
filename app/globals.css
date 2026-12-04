@@ -10,7 +10,6 @@ body {
 main {
   display: grid;
   place-items: center;
-  overflow: clip;
   min-block-size: 100vh;
   min-block-size: 100dvh;
   box-sizing: border-box;
@@ -21,8 +20,9 @@ main {
 }
 
 .heart {
-  position: relative;
-  margin: 0;
+  /* Leave room for the glow inside the mask without enlarging the grid item. */
+  margin: -1em;
+  padding: 1em;
   color: #ff344d;
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: clamp(0.5rem, min(3.35vw, 4.65vh), 1.75rem);
@@ -30,23 +30,12 @@ main {
   text-shadow: 0 0 0.35em #ff244ab3, 0 0 1em #d70032a6;
 }
 
-.heart-ripple {
-  position: absolute;
-  top: var(--ripple-y, 0);
-  left: var(--ripple-x, 0);
-  inline-size: 100%;
-  aspect-ratio: 1;
-  box-sizing: border-box;
-  translate: -50% -50%;
-  border: 1px solid #ff5368;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #ff244ab3, inset 0 0 12px #ff244a80;
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .heart-ripple {
-    display: none;
+@media (prefers-reduced-motion: no-preference) {
+  .heart[data-dimmed] {
+    mask-image: radial-gradient(
+      circle 5.625em at var(--pointer-x) var(--pointer-y),
+      transparent 0.75em,
+      #000 100%
+    );
   }
 }

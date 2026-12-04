@@ -2,7 +2,7 @@
 
 ## Experience
 
-Open the homepage to a single red heart made from literal `#` characters, centered on a black screen. Low-contrast scanlines and a restrained red glow evoke a CRT terminal. The composition scales to fit phones and desktops. Moving a mouse onto the heart sends a brief red ripple from the point of entry. The effect respects reduced-motion preferences.
+Open the homepage to a single red heart made from literal `#` characters, centered on a black screen. Low-contrast scanlines and a restrained red glow evoke a CRT terminal. The composition scales to fit phones and desktops. The hash characters and their glow fade into the dark background around the mouse pointer, then return to full brightness when it leaves. The effect respects reduced-motion preferences.
 
 ## Implementation
 
