@@ -20,9 +20,7 @@ main {
 }
 
 .heart {
-  /* Leave room for the glow inside the mask without enlarging the grid item. */
-  margin: -1em;
-  padding: 1em;
+  margin: 0;
   color: #ff344d;
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: clamp(0.5rem, min(3.35vw, 4.65vh), 1.75rem);
@@ -30,12 +28,15 @@ main {
   text-shadow: 0 0 0.35em #ff244ab3, 0 0 1em #d70032a6;
 }
 
+.heart-glyph {
+  display: inline-block;
+  vertical-align: top;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .heart[data-dimmed] {
-    mask-image: radial-gradient(
-      circle 5.625em at var(--pointer-x) var(--pointer-y),
-      transparent 0.75em,
-      #000 100%
-    );
+  .heart {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
 }
