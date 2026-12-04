@@ -52,3 +52,24 @@ test('waves superpose and blank cells stay dry', () => {
   combined.clear()
   assert.equal(combined.step(), 0)
 })
+
+test('residual displacement fades before a quiet surface is cleared', () => {
+  const surface = createSurface(1, 1, [true])
+  surface.disturb(0, 0, water.maxDisplacement)
+  surface.disturb(0, 0, water.maxDisplacement)
+
+  assert.equal(surface.step(), surface.heights[0])
+  assert.ok(surface.heights[0] > 1.8)
+  const initial = surface.heights[0]
+
+  for (let frame = 0; frame < 60; frame++) {
+    const before = surface.heights[0]
+    assert.ok(surface.step() >= water.settleThreshold)
+    assert.ok(surface.heights[0] < before)
+  }
+  assert.ok(surface.heights[0] < initial / 5)
+
+  let activity
+  for (let frame = 0; frame < 180; frame++) activity = surface.step()
+  assert.ok(activity < water.settleThreshold)
+})

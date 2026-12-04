@@ -48,6 +48,17 @@ export function createSurface(width, height, occupied, config = water) {
     const older = previous
     previous = current
     current = older
+
+    if (activity < config.settleThreshold) {
+      // A still surface can retain displacement after its waves have died out.
+      // Ease both buffers toward zero so that residual shading fades with them.
+      for (const { i } of cells) {
+        current[i] *= config.settleRetention
+        previous[i] *= config.settleRetention
+        activity = Math.max(activity, Math.abs(current[i]))
+      }
+    }
+
     return activity
   }
 

@@ -9,5 +9,6 @@ export const water = {
   shading: 1.35,
   boundaryDamping: 0.16,
   cellAspect: 1.4,
+  settleRetention: 0.965,
   settleThreshold: 0.003,
 }
